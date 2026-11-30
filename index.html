@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WHAT YOUR BROWSER SAYS ABOUT YOU // Flip the Script</title>
+    <meta name="description" content="See what your phone or laptop gives away in 0.2 seconds—and how split-second ad auctions price your screen. 100% local check with zero cookies." />
+    <link rel="canonical" href="https://browserclues.live/" />
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -282,13 +284,13 @@
                         <div>
                             <div class="flex items-center gap-2 mb-1">
                                 <span class="px-2 py-0.5 bg-amberWarning text-black font-mono font-extrabold text-[11px] rounded">
-                                    LIVE AD AUCTION
+                                    OPENRTB PRICE SIMULATOR
                                 </span>
                                 <span class="text-xs font-mono text-zinc-400">FASTER THAN A HUMAN BLINK (180ms)</span>
                             </div>
                             <h2 class="text-lg md:text-xl font-bold font-mono text-white">WHAT YOUR ATTENTION COSTS RIGHT NOW</h2>
                             <p class="text-xs text-zinc-400 mt-0.5">
-                                Every time you load a page, ad companies hold a split-second auction to show you an ad.
+                                Interactive simulation modeled on your local browser clues—showing how split-second ad auctions price your screen.
                             </p>
                         </div>
 
@@ -297,12 +299,12 @@
                             <button type="button" id="btnAuctionToggle" onclick="toggleAuctionMode()" class="px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning pulse-glow-amber cursor-pointer hover:bg-amberWarning/25">
                                 <span id="toggleStatusDot" class="h-2.5 w-2.5 rounded-full bg-amberWarning animate-ping"></span>
                                 <div class="flex flex-col text-left">
-                                    <span id="toggleMainLabel" class="text-xs uppercase tracking-wide font-extrabold text-amberWarning">[ OPT-IN: SEE YOUR REAL-TIME BIDS — FREE FOR YOU // PAID BY THEM ]</span>
-                                    <span id="toggleSubLabel" class="text-[10px] text-zinc-300 font-normal">Click to toggle live RTB buyer pings (Default: 100% Local Mode)</span>
+                                    <span id="toggleMainLabel" class="text-xs uppercase tracking-wide font-extrabold text-amberWarning">[ UNLOCK FULL BIDDER BREAKDOWN &amp; MATCHED GUIDES ]</span>
+                                    <span id="toggleSubLabel" class="text-[10px] text-zinc-300 font-normal">100% Local Simulation • Zero Outside Connections</span>
                                 </div>
                             </button>
                             <div id="payoutTickerRow" class="hidden text-[11px] text-crimsonAccent font-bold">
-                                ESTIMATED VIEW PAYOUT: <span id="livePayoutTicker" class="text-white">$0.0036</span>
+                                ESTIMATED SINGLE-VIEW VALUE: <span id="livePayoutTicker" class="text-white">$0.0000</span>
                             </div>
                         </div>
                     </div>
@@ -313,7 +315,7 @@
                         <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center gap-4">
                             <div>
                                 <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400" id="heroAuctionStatus">
-                                    Winning Bid (Your Current Device)
+                                    Simulated Winning Bid (Your Current Device)
                                 </div>
                                 <div class="flex items-baseline gap-2.5 mt-0.5">
                                     <span id="winningPriceHero" class="text-3xl md:text-4xl font-extrabold font-mono text-amberWarning">$0.00</span>
@@ -373,7 +375,7 @@
                         <!-- Left Column: Competing Ad Companies -->
                         <div class="bg-darkBg border border-zinc-800 rounded-lg p-4 space-y-3">
                             <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
-                                <h3 class="font-mono text-xs font-bold text-white uppercase">Ad Companies Competing for Your Screen</h3>
+                                <h3 class="font-mono text-xs font-bold text-white uppercase">Simulated Ad Buyers Competing for Your Screen</h3>
                                 <span id="auctionClockBadge" class="text-[11px] font-mono text-amberWarning">Clock: 0 ms</span>
                             </div>
                             <div id="bidderListContainer" class="space-y-2">
@@ -424,7 +426,7 @@
                                 </thead>
                                 <tbody class="divide-y divide-zinc-800/60 text-zinc-300">
                                     <tr>
-                                        <td class="p-2 text-amberWarning font-bold">device.w & h</td>
+                                        <td class="p-2 text-amberWarning font-bold">device.w &amp; h</td>
                                         <td id="decScreenVal" class="p-2 text-white">Detecting...</td>
                                         <td class="p-2 text-zinc-400 font-sans">Matches phone vs. laptop ad sizes.</td>
                                     </tr>
@@ -461,7 +463,7 @@
                             <p class="leading-snug">Ad networks link your phone's advertising ID to browser cookies across apps and websites.</p>
                         </div>
                         <div class="p-3 bg-darkBg border border-zinc-800 rounded space-y-1">
-                            <span class="font-mono text-amberWarning font-bold block">02 // HOME IP & WI-FI</span>
+                            <span class="font-mono text-amberWarning font-bold block">02 // HOME IP &amp; WI-FI</span>
                             <p class="leading-snug">Your home internet address bridges anonymous browser visits to a physical household address.</p>
                         </div>
                         <div class="p-3 bg-darkBg border border-zinc-800 rounded space-y-1">
@@ -484,7 +486,7 @@
                 <div class="zine-card bg-cardSurface p-5 rounded-lg space-y-3">
                     <div class="border-b border-zinc-800 pb-2.5">
                         <span class="text-xs font-mono text-amberWarning font-bold uppercase">[ WHAT AM I LOOKING AT? ]</span>
-                        <h3 class="text-base font-mono font-bold text-white mt-0.5">WHO BUYS YOUR BROWSER CLUES & WHY</h3>
+                        <h3 class="text-base font-mono font-bold text-white mt-0.5">WHO BUYS YOUR BROWSER CLUES &amp; WHY</h3>
                         <p class="text-xs text-zinc-300 font-sans leading-relaxed mt-1">
                             Commercial data brokers scrape real-time ad auction feeds and mobile app SDKs to build shadow profiles on millions of everyday people.
                         </p>
@@ -515,13 +517,13 @@
                     <div class="zine-card bg-cardSurface p-4 rounded-lg space-y-2">
                         <div class="flex justify-between items-start gap-2 border-b border-zinc-800 pb-2">
                             <div>
-                                <h4 class="font-mono font-bold text-sm text-white">GRAVY ANALYTICS & VENNTEL</h4>
-                                <span class="text-[11px] font-mono text-zinc-400">FTC Matter No. 2123024 & DHS OIG-23-61</span>
+                                <h4 class="font-mono font-bold text-sm text-white">GRAVY ANALYTICS &amp; VENNTEL</h4>
+                                <span class="text-[11px] font-mono text-zinc-400">FTC Matter No. 2123024 &amp; DHS OIG-23-61</span>
                             </div>
                             <button type="button" onclick="copyText('FTC Matter No. 2123024')" class="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-mono rounded cursor-pointer">COPY ID</button>
                         </div>
                         <p class="text-xs text-zinc-300 font-sans leading-snug">
-                            Banned from selling sensitive location trails commercially while maintaining carved-out exemptions for federal agency contracts.
+                            Dec 2024 FTC order banned commercial sales of sensitive location trails while carving out exceptions for national security and law enforcement contracts.
                         </p>
                     </div>
 
@@ -529,12 +531,12 @@
                         <div class="flex justify-between items-start gap-2 border-b border-zinc-800 pb-2">
                             <div>
                                 <h4 class="font-mono font-bold text-sm text-white">KOCHAVA INC.</h4>
-                                <span class="text-[11px] font-mono text-zinc-400">U.S. District Court Case No. 2:22-cv-00377</span>
+                                <span class="text-[11px] font-mono text-zinc-400">2026 FTC Settlement Order (Case No. 2:22-cv-00377)</span>
                             </div>
                             <button type="button" onclick="copyText('2:22-cv-00377')" class="px-2.5 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-mono rounded cursor-pointer">COPY ID</button>
                         </div>
                         <p class="text-xs text-zinc-300 font-sans leading-snug">
-                            Federal lawsuit over selling precise location feeds mapping movements to sensitive medical and personal locations without consent.
+                            May 2026 FTC settlement barring non-consented sensitive location sales, though legal scholars noted narrowed sensitive-location rules and retention limits.
                         </p>
                     </div>
 
@@ -638,7 +640,7 @@
                             </div>
                             <button type="button" onclick="copyText('Case No. 2:22-cv-00377')" class="px-2 py-1 bg-zinc-800 text-zinc-200 rounded text-[10px] font-bold cursor-pointer">COPY ID</button>
                         </div>
-                        <p class="text-zinc-400 text-[11px] font-sans">Federal lawsuit over selling location data tied to sensitive personal locations.</p>
+                        <p class="text-zinc-400 text-[11px] font-sans">Resolved via May 2026 FTC settlement restricting non-consented sensitive location sales.</p>
                     </div>
 
                     <div class="p-3.5 bg-cardSurface border border-zinc-800 rounded space-y-1.5">
@@ -681,7 +683,7 @@
         <section id="actionKitSection" class="zine-card bg-cardSurface p-5 rounded-lg space-y-4">
             <div class="border-b border-zinc-800 pb-3">
                 <span class="text-xs font-mono text-amberWarning font-bold uppercase">[ TAKE ACTION ]</span>
-                <h2 class="text-lg font-bold font-mono text-white mt-0.5">THREE COMMON-SENSE DEMANDS & LETTER BUILDER</h2>
+                <h2 class="text-lg font-bold font-mono text-white mt-0.5">THREE COMMON-SENSE DEMANDS &amp; LETTER BUILDER</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 font-mono text-xs">
@@ -801,7 +803,6 @@
         let jsonViewMode = 'raw';
         let letterType = 'official';
         let currentStamp = '[REDACTED]';
-        let livePayoutCents = 0.0024;
         let auctionTimers = [];
 
         let forensicData = {
@@ -956,32 +957,29 @@
             if (currentAuctionMode === 'local') {
                 if (bridgeSection) bridgeSection.classList.add('hidden');
                 btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning pulse-glow-amber cursor-pointer hover:bg-amberWarning/25";
-                mainLabel.innerText = "[ OPT-IN: SEE YOUR REAL-TIME BIDS — FREE FOR YOU // PAID BY THEM ]";
+                mainLabel.innerText = "[ UNLOCK FULL BIDDER BREAKDOWN & MATCHED GUIDES ]";
                 mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-amberWarning";
-                subLabel.innerText = "Click to toggle live RTB buyer pings (Default: 100% Local Mode)";
+                subLabel.innerText = "100% Local Simulation • Zero Outside Connections";
                 statusDot.className = "h-2.5 w-2.5 rounded-full bg-amberWarning animate-ping";
 
-                topTrustText.innerText = "0 Outside Connections | 100% Local Scan | Zero Cookies | Zero Server Logging";
+                topTrustText.innerText = "0 TRACKING COOKIES • 100% LOCAL SCAN";
                 topTrustText.className = "font-bold text-amberWarning tracking-wide";
                 topTrustDot.className = "h-2 w-2 rounded-full bg-emeraldSuccess animate-pulse";
                 payoutRow.classList.add('hidden');
-                showToast("Returned to 100% Local Mode");
+                showToast("Collapsed matched guide panel");
             } else {
                 if (bridgeSection) bridgeSection.classList.remove('hidden');
                 btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-crimsonAccent/20 text-white border-crimsonAccent pulse-glow-crimson cursor-pointer";
-                mainLabel.innerText = "[ LIVE RTB AUCTION ACTIVE — FREE FOR YOU // PAID BY THEM ]";
+                mainLabel.innerText = "[ SIMULATED AUCTION & MATCHED GUIDES UNLOCKED ]";
                 mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-crimsonAccent";
-                subLabel.innerText = "LIVE BUYERS UNLOCKED (Click to return to 100% Local Mode)";
+                subLabel.innerText = "100% Local Model • Click to Collapse Panel";
                 statusDot.className = "h-2.5 w-2.5 rounded-full bg-crimsonAccent animate-ping";
 
-                topTrustText.innerText = "LIVE RTB BROADCAST ACTIVE // 100% FREE FOR YOU, PAID FOR BY THEM";
+                topTrustText.innerText = "0 OUTSIDE CONNECTIONS • 100% LOCAL OPENRTB MODEL";
                 topTrustText.className = "font-bold text-crimsonAccent tracking-wide";
                 topTrustDot.className = "h-2 w-2 rounded-full bg-crimsonAccent animate-ping";
                 payoutRow.classList.remove('hidden');
-
-                livePayoutCents += 0.0012;
-                document.getElementById('livePayoutTicker').innerText = `$${livePayoutCents.toFixed(4)}`;
-                showToast("Live Ad Auction View Unlocked!");
+                showToast("Matched Guide & Single-View Estimate Unlocked!");
             }
             runAuctionSim();
         }
@@ -1059,6 +1057,10 @@
             const winningPrice = current.total;
 
             forensicData.estimatedCpm = winningPrice.toFixed(2);
+            const tickerEl = document.getElementById('livePayoutTicker');
+            if (tickerEl) {
+                tickerEl.innerText = `$${(winningPrice / 1000).toFixed(4)}`;
+            }
 
             // Render Plain-English Receipt Ledger
             const ledgerEl = document.getElementById('receiptLedgerContainer');
@@ -1077,7 +1079,7 @@
                 `;
             }).join('');
 
-            // Animate 6 Ad Buyers
+            // Animate 6 Simulated Ad Buyers
             const heroPriceEl = document.getElementById('winningPriceHero');
             const heroStatusEl = document.getElementById('heroAuctionStatus');
             const heroSubtextEl = document.getElementById('heroSubtext');
@@ -1086,8 +1088,8 @@
             const bidderListEl = document.getElementById('bidderListContainer');
 
             heroStatusEl.innerText = isPrivacySimulated
-                ? "Winning Bid (Privacy Mode ON)"
-                : (currentAuctionMode === 'live' ? "Live Auction Winning Bid" : "Winning Bid (Your Current Device)");
+                ? "Simulated Winning Bid (Privacy Mode ON)"
+                : "Simulated Winning Bid (Your Current Device)";
             heroPriceEl.className = isPrivacySimulated
                 ? "text-3xl md:text-4xl font-extrabold font-mono text-emeraldSuccess"
                 : "text-3xl md:text-4xl font-extrabold font-mono text-amberWarning";
@@ -1147,7 +1149,7 @@
             const doneTimer = setTimeout(() => {
                 clockEl.innerText = "Settled in 176 ms";
                 const centsPerVisit = (winningPrice / 10).toFixed(2);
-                heroSubtextEl.innerText = `Advertisers pay $${winningPrice.toFixed(2)} per 1,000 views (~${centsPerVisit}¢ for this single visit)`;
+                heroSubtextEl.innerText = `Modeled auction clears at $${winningPrice.toFixed(2)} per 1,000 views (~${centsPerVisit}¢ for this single visit)`;
 
                 bidders.forEach((b, i) => {
                     const row = document.getElementById(`bidRow_${i}`);
