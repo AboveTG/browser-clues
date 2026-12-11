@@ -1131,11 +1131,10 @@
             const current = calculateDeviceValuation(isPrivacySimulated);
             const winningPrice = current.total;
 
-            forensicData.estimatedCpm = winningPrice.toFixed(2);
+            livePayoutCents = Number((winningPrice / 1000).toFixed(4));
             const tickerEl = document.getElementById('livePayoutTicker');
-            if (tickerEl) {
-                tickerEl.innerText = `$${(winningPrice / 1000).toFixed(4)}`;
-            }
+            if (tickerEl) tickerEl.innerText = `$${livePayoutCents.toFixed(4)}`;
+            updateExposureBenchmarkUI(isPrivacySimulated);
 
             // Render Plain-English Receipt Ledger
             const ledgerEl = document.getElementById('receiptLedgerContainer');
