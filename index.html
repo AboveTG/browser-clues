@@ -956,31 +956,45 @@
 
             if (currentAuctionMode === 'local') {
                 if (bridgeSection) bridgeSection.classList.add('hidden');
-                btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning pulse-glow-amber cursor-pointer hover:bg-amberWarning/25";
-                mainLabel.innerText = "[ UNLOCK FULL BIDDER BREAKDOWN & MATCHED GUIDES ]";
-                mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-amberWarning";
-                subLabel.innerText = "100% Local Simulation • Zero Outside Connections";
-                statusDot.className = "h-2.5 w-2.5 rounded-full bg-amberWarning animate-ping";
+                if (btnToggle) {
+                    btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning pulse-glow-amber cursor-pointer hover:bg-amberWarning/25";
+                }
+                if (mainLabel) {
+                    mainLabel.innerText = "[ RUN SIMULATED AD AUCTION MODEL (180ms) ]";
+                    mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-amberWarning";
+                }
+                if (subLabel) subLabel.innerText = "Educational model using public market CPM benchmarks (Default: Local View)";
+                if (statusDot) statusDot.className = "h-2.5 w-2.5 rounded-full bg-amberWarning animate-ping";
 
-                topTrustText.innerText = "0 TRACKING COOKIES • 100% LOCAL SCAN";
-                topTrustText.className = "font-bold text-amberWarning tracking-wide";
-                topTrustDot.className = "h-2 w-2 rounded-full bg-emeraldSuccess animate-pulse";
-                payoutRow.classList.add('hidden');
-                showToast("Collapsed matched guide panel");
+                if (topTrustText) {
+                    topTrustText.innerText = "100% LOCAL BROWSER SCAN • ZERO TRACKING COOKIES • ZERO SERVER LOGS";
+                    topTrustText.className = "font-bold text-amberWarning tracking-wide";
+                }
+                if (topTrustDot) topTrustDot.className = "h-2 w-2 rounded-full bg-emeraldSuccess animate-pulse";
+                if (payoutRow) payoutRow.classList.add('hidden');
+                showToast("Returned to Local Privacy View");
             } else {
                 if (bridgeSection) bridgeSection.classList.remove('hidden');
-                btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-crimsonAccent/20 text-white border-crimsonAccent pulse-glow-crimson cursor-pointer";
-                mainLabel.innerText = "[ SIMULATED AUCTION & MATCHED GUIDES UNLOCKED ]";
-                mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-crimsonAccent";
-                subLabel.innerText = "100% Local Model • Click to Collapse Panel";
-                statusDot.className = "h-2.5 w-2.5 rounded-full bg-crimsonAccent animate-ping";
+                if (btnToggle) {
+                    btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-crimsonAccent/20 text-white border-crimsonAccent pulse-glow-crimson cursor-pointer";
+                }
+                if (mainLabel) {
+                    mainLabel.innerText = "[ SIMULATED AUCTION MODEL ACTIVE — EDUCATIONAL EXAMPLE ]";
+                    mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-crimsonAccent";
+                }
+                if (subLabel) subLabel.innerText = "Simulated from industry CPM averages (Click to hide breakdown)";
+                if (statusDot) statusDot.className = "h-2.5 w-2.5 rounded-full bg-crimsonAccent animate-ping";
 
-                topTrustText.innerText = "0 OUTSIDE CONNECTIONS • 100% LOCAL OPENRTB MODEL";
-                topTrustText.className = "font-bold text-crimsonAccent tracking-wide";
-                topTrustDot.className = "h-2 w-2 rounded-full bg-crimsonAccent animate-ping";
-                payoutRow.classList.remove('hidden');
-                showToast("Matched Guide & Single-View Estimate Unlocked!");
+                if (topTrustText) {
+                    topTrustText.innerText = "EDUCATIONAL SIMULATION ACTIVE • NO REAL AD EXCHANGES ARE PINGED";
+                    topTrustText.className = "font-bold text-crimsonAccent tracking-wide";
+                }
+                if (topTrustDot) topTrustDot.className = "h-2 w-2 rounded-full bg-crimsonAccent animate-ping";
+                if (payoutRow) payoutRow.classList.remove('hidden');
+
+                showToast("Simulated Ad Auction Model Unlocked!");
             }
+
             runAuctionSim();
         }
 
