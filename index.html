@@ -364,6 +364,9 @@
                             <a id="bcBridgeBtn" href="https://research.browserclues.live/posts/commercial-cyber-liability-insurance-quote-checklist.html#clue=open-tracking" class="px-4 py-2 bg-amberWarning hover:bg-amber-400 text-black font-extrabold uppercase rounded shadow-lg transition-all">
                                 READ PLAIN-ENGLISH GUIDE MATCHED TO YOUR SCAN &rarr;
                             </a>
+                            <button type="button" id="bcBridgeNext" class="px-3.5 py-2 bg-cardSurface hover:bg-zinc-800 border border-amberWarning/60 text-amberWarning font-bold uppercase rounded transition-all cursor-pointer">
+                                NEXT GUIDE &rarr;
+                            </button>
                             <a href="https://research.browserclues.live/#from=browserclues" class="px-3.5 py-2 bg-cardSurface hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold uppercase rounded transition-all">
                                 BROWSE ALL GUIDES &rarr;
                             </a>
@@ -922,26 +925,84 @@
             updateResearchBridge();
         }
 
-        function updateResearchBridge() {
-            const titleEl = document.getElementById('bcBridgeTitle');
-            const descEl = document.getElementById('bcBridgeDesc');
-            const btnEl = document.getElementById('bcBridgeBtn');
-            if (!titleEl || !descEl || !btnEl) return;
-
-            if (!forensicData.hasPrivacyProtection) {
-                titleEl.innerText = "YOUR BROWSER SIGNAL IS OPEN — SEE HOW COMPANIES VALUE & PROTECT EXPOSED DATA";
-                descEl.innerText = "Because your browser is not sending a Do-Not-Track or Global Privacy Control signal, ad exchanges can read your device clues freely. See the plain-English checklist organizations use to guard against data leaks.";
-                btnEl.href = "https://research.browserclues.live/posts/commercial-cyber-liability-insurance-quote-checklist.html#clue=open-tracking";
-            } else if (forensicData.coresNum >= 8) {
-                titleEl.innerText = `HIGH-TIER HARDWARE DETECTED (${forensicData.coresNum} CORES) — SEE HOW SYSTEMS ARE TESTED FOR WEAK SPOTS`;
-                descEl.innerText = "Stronger processors and graphics chips attract higher ad-auction bids. Read our plain-English guide on how security teams test systems for hidden vulnerabilities.";
-                btnEl.href = "https://research.browserclues.live/posts/enterprise-penetration-testing-service-pricing-models.html#clue=high-tier-device";
+        const RESEARCH_GUIDES = [
+          {
+            slug: "zero-trust-cloud-architecture-implementation-guide.html",
+            clue: "hardware-footprint",
+            title: "TRACKING SIGNAL IS ON, BUT HARDWARE CLUES REMAIN — SEE HOW ZERO-TRUST SECURITY WORKS",
+            desc: "Even when tracking blockers are active, your screen size, time zone, and hardware clues stay visible. Read how modern security verifies devices without relying on cookies."
+          },
+          {
+            slug: "commercial-cyber-liability-insurance-quote-checklist.html",
+            clue: "open-tracking",
+            title: "HOW COMPANIES PRICE & INSURE AGAINST EXPOSED DEVICE AND CUSTOMER DATA",
+            desc: "Ad networks pay fractions of a cent to bid on your screen—yet businesses spend thousands protecting against data leaks. See the plain-English cyber insurance checklist."
+          },
+          {
+            slug: "enterprise-penetration-testing-service-pricing-models.html",
+            clue: "high-tier-device",
+            title: "HOW SECURITY TEAMS TEST HIGH-TIER SYSTEMS FOR HIDDEN WEAK SPOTS",
+            desc: "Stronger processors and graphics chips attract higher ad-auction bids. Read how organizations pay experts to test their systems before real attackers find gaps."
+          },
+          {
+            slug: "enterprise-soc-2-type-ii-compliance-cost-breakdown.html",
+            clue: "hardware-footprint",
+            title: "WHAT COMPANIES ACTUALLY PAY TO PROVE THEY PROTECT YOUR DATA (SOC 2 BREAKDOWN)",
+            desc: "When businesses handle your browser and account clues, customers demand proof of safety. See the real-world cost and timeline behind independent security audits."
+          },
+          {
+            slug: "iso-27001-certification-cost-breakdown.html",
+            clue: "hardware-footprint",
+            title: "THE GLOBAL SECURITY STANDARD BEHIND HOW COMPANIES GUARD USER DATA",
+            desc: "Ever wonder what rules govern how corporations lock down device records? Read our plain-English breakdown of ISO 27001 certification costs and steps."
+          },
+          {
+            slug: "kubernetes-runtime-security-platform-pricing.html",
+            clue: "high-tier-device",
+            title: "HOW CLOUD SERVERS WATCH FOR LIVE INTRUSIONS IN REAL TIME",
+            desc: "Behind every split-second ad auction are cloud servers processing millions of requests. See how security tools monitor live server activity and what they cost."
+          },
+          {
+            slug: "b2b-erp-migration-roi-and-total-cost-comparison.html",
+            clue: "open-tracking",
+            title: "HOW BUSINESSES CALCULATE THE REAL COST OF MOVING SENSITIVE COMPANY DATA",
+            desc: "Moving customer and billing records between systems is one of the riskiest projects a company can run. Compare real budgets, timelines, and hidden costs."
+          }
+        ];
+        
+        let currentGuideIndex = 0;
+        
+        function updateResearchBridge(stepForward = false) {
+          const titleEl = document.getElementById("bcBridgeTitle");
+          const descEl = document.getElementById("bcBridgeDesc");
+          const btnEl = document.getElementById("bcBridgeBtn");
+          if (!titleEl || !descEl || !btnEl) return;
+        
+          const privacyToggle = document.getElementById("privacyHardeningToggle");
+          const isPrivacySimulated = privacyToggle ? privacyToggle.checked : false;
+          const gpcOn = isPrivacySimulated || navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+          const cores = navigator.hardwareConcurrency || 4;
+        
+          if (!stepForward) {
+            if (!gpcOn) {
+              currentGuideIndex = 1; // Open tracking -> Cyber insurance
+            } else if (cores >= 8) {
+              currentGuideIndex = 2; // High-tier CPU -> Penetration testing
             } else {
-                titleEl.innerText = "TRACKING SIGNAL IS ON, BUT HARDWARE CLUES REMAIN — SEE HOW ZERO-TRUST SECURITY WORKS";
-                descEl.innerText = "Even when tracking signals are enabled, screen size, time zone, and hardware clues remain visible. Read how modern security verifies devices without relying on cookies.";
-                btnEl.href = "https://research.browserclues.live/posts/zero-trust-cloud-architecture-implementation-guide.html#clue=hardware-footprint";
+              currentGuideIndex = 0; // Tracking on + standard CPU -> Zero-trust
             }
+          } else {
+            currentGuideIndex = (currentGuideIndex + 1) % RESEARCH_GUIDES.length;
+          }
+        
+          const guide = RESEARCH_GUIDES[currentGuideIndex];
+          titleEl.textContent = guide.title;
+          descEl.textContent = guide.desc;
+          btnEl.href = `https://research.browserclues.live/posts/${guide.slug}#clue=${guide.clue}`;
         }
+        
+        document.getElementById("bcBridgeNext")?.addEventListener("click", () => updateResearchBridge(true));
+        document.getElementById("privacyHardeningToggle")?.addEventListener("change", () => updateResearchBridge(false));
 
         function toggleAuctionMode() {
             currentAuctionMode = currentAuctionMode === 'local' ? 'live' : 'local';
