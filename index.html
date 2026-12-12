@@ -770,6 +770,8 @@
                 <p><strong class="text-white">Does BrowserClues.live store or send my device clues anywhere?</strong> No. Every scan runs 100% locally inside your own browser window. We set zero tracking cookies, keep zero server logs, and never collect your personal identity.</p>
                 <p><strong class="text-white">Why do websites read my screen size, graphics chip, and time zone?</strong> Browsers share basic hardware and display clues so pages format properly—but automated ad exchanges also use those same clues in split-second auctions to estimate what kind of device you own and how much to bid for your screen.</p>
                 <p><strong class="text-white">Where can I learn how to lock down my browser and remove my name from data brokers?</strong> Read our step-by-step plain-English guides on <a href="how-ad-auctions-work.html" class="text-cyberBlue underline">how ad auctions price your screen</a>, <a href="browser-fingerprinting-explained.html" class="text-cyberBlue underline">why clearing cookies alone is not enough</a>, and <a href="data-broker-opt-out-guide.html" class="text-cyberBlue underline">how to delete your profile from data brokers</a>.</p>
+                <p><strong class="text-white">How accurate is the simulated ad auction price?</strong> The winning bid is an educational estimate modeled from public programmatic CPM averages and your browser&#39;s local clues. No real ad exchanges are pinged during the check, and flipping Test Privacy Mode shows how masking clues lowers estimated ad value.</p>
+                <p><strong class="text-white">Can I verify the government enforcement records mentioned in this tool?</strong> Yes. The Proof Room tab lists public docket numbers from the Federal Trade Commission (such as FTC Docket No. C-4813 and C-4802) and DHS Inspector General Report OIG-23-61 so you can look up the primary records directly on .gov websites.</p>
             </div>
         </section>
 
@@ -850,7 +852,7 @@
         function detectBrowserForensics() {
             const width = window.screen.width || 1280;
             const height = window.screen.height || 720;
-            const dpr = window.devicePixelRatio || 1;
+            const dpr = Number((window.devicePixelRatio || 1).toFixed(2));
             const colorDepth = window.screen.colorDepth || 24;
             forensicData.dprNum = dpr;
             forensicData.screen = `${width}×${height} (${dpr}x sharpness, ${colorDepth}-bit)`;
@@ -1336,7 +1338,7 @@
 
         function updateGeneratedLetter() {
             const name = document.getElementById('letterName').value || 'Concerned Citizen';
-            const location = document.getElementById('letterLocation').value || '[Your City, State]';
+            const location = document.getElementById('letterLocation').value.trim() || 'my community';
             const d1 = document.getElementById('demand01').checked;
             const d2 = document.getElementById('demand02').checked;
             const d3 = document.getElementById('demand03').checked;
