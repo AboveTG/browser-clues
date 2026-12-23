@@ -114,12 +114,12 @@
                 <div class="flex items-center gap-2">
                     <span id="trustStatusDot" class="h-2 w-2 rounded-full bg-emeraldSuccess animate-pulse"></span>
                     <span id="trustBannerText" class="font-bold text-amberWarning tracking-wide">
-                        0 TRACKING COOKIES • 100% LOCAL SCAN
+                        LOCAL DIAGNOSTIC SCAN • NO FIRST-PARTY TRACKING COOKIES
                     </span>
                 </div>
                 <button type="button" onclick="toggleAuditDrawer()" class="px-2.5 py-1 bg-cardSurface hover:bg-zinc-800 border border-cardBorder rounded text-zinc-300 hover:text-white transition-all flex items-center gap-1.5 font-mono text-[11px] cursor-pointer">
                     <svg class="w-3.5 h-3.5 text-emeraldSuccess" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    <span id="connectionAuditCount">0 PINGS • 0 COOKIES</span>
+                    <span id="connectionAuditCount">LOCAL AUDIT</span>
                     <span class="text-zinc-500">[INSPECT AUDIT]</span>
                 </button>
             </div>
@@ -248,7 +248,7 @@
                         </div>
                         <div id="checkBatteryVal" class="font-mono text-sm font-bold text-white">Detecting...</div>
                         <p class="text-xs text-zinc-400 leading-snug">
-                            Battery level can be matched across ad pings to link your sessions.
+                            When supported (mainly Chromium), battery level can be combined with other clues to link sessions.
                         </p>
                     </div>
 
@@ -277,6 +277,36 @@
                     </div>
                 </div>
 
+                
+
+        
+        <!-- FEATURED RESEARCH GUIDES -->
+        <section id="featuredGuidesSection" class="zine-card bg-cardSurface p-5 rounded-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-xs font-mono text-cyberBlue font-bold uppercase">[ IN-DEPTH RESEARCH LIBRARY ]</span>
+                    <h2 class="text-lg font-bold font-mono text-white mt-0.5">FEATURED RESEARCH GUIDES</h2>
+                </div>
+                <a href="/guides/" class="px-3 py-1.5 bg-amberWarning hover:bg-amber-400 text-black font-mono text-xs font-extrabold rounded transition-colors">
+                    BROWSE ALL GUIDES &rarr;
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <a href="/guides/zero-trust-cloud-architecture-implementation-guide.html" class="p-3 bg-darkBg border border-zinc-800 hover:border-amberWarning rounded space-y-1 transition-colors">
+                    <span class="font-mono text-amberWarning font-bold block">ZERO-TRUST SECURITY</span>
+                    <p class="text-zinc-300 leading-snug">How modern security verifies devices without relying on tracking cookies.</p>
+                </a>
+                <a href="/guides/commercial-cyber-liability-insurance-quote-checklist.html" class="p-3 bg-darkBg border border-zinc-800 hover:border-amberWarning rounded space-y-1 transition-colors">
+                    <span class="font-mono text-amberWarning font-bold block">CYBER LIABILITY</span>
+                    <p class="text-zinc-300 leading-snug">How companies price and insure against exposed device and customer data.</p>
+                </a>
+                <a href="/guides/enterprise-soc-2-type-ii-compliance-cost-breakdown.html" class="p-3 bg-darkBg border border-zinc-800 hover:border-amberWarning rounded space-y-1 transition-colors">
+                    <span class="font-mono text-amberWarning font-bold block">SOC 2 COMPLIANCE</span>
+                    <p class="text-zinc-300 leading-snug">What businesses actually pay to prove they protect your personal data.</p>
+                </a>
+            </div>
+        </section>
+
                 <!-- UNIFIED LIVE AD AUCTION & PRIVACY SIMULATOR -->
                 <section class="zine-card zine-card-amber bg-cardSurface rounded-lg p-5 space-y-5">
                     <!-- Top Header & OPT-IN Toggle -->
@@ -290,7 +320,7 @@
                             </div>
                             <h2 class="text-lg md:text-xl font-bold font-mono text-white">WHAT YOUR ATTENTION COSTS RIGHT NOW</h2>
                             <p class="text-xs text-zinc-400 mt-0.5">
-                                Interactive simulation modeled on your local browser clues—showing how split-second ad auctions price your screen.
+                                Illustrative simulation modeled from public CPM averages—no live exchange requests are sent.
                             </p>
                         </div>
 
@@ -759,34 +789,6 @@
 
             <div class="flex justify-center bg-darkBg p-3 rounded-lg border border-zinc-800">
                 <canvas id="receiptCanvas" width="800" height="1050" class="max-h-[460px] w-auto border border-zinc-700 rounded shadow-2xl"></canvas>
-            </div>
-        </section>
-
-        
-        <!-- FEATURED RESEARCH GUIDES -->
-        <section id="featuredGuidesSection" class="zine-card bg-cardSurface p-5 rounded-lg space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
-                <div>
-                    <span class="text-xs font-mono text-cyberBlue font-bold uppercase">[ IN-DEPTH RESEARCH LIBRARY ]</span>
-                    <h2 class="text-lg font-bold font-mono text-white mt-0.5">FEATURED RESEARCH GUIDES</h2>
-                </div>
-                <a href="/guides/" class="px-3 py-1.5 bg-amberWarning hover:bg-amber-400 text-black font-mono text-xs font-extrabold rounded transition-colors">
-                    BROWSE ALL GUIDES &rarr;
-                </a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                <a href="/guides/zero-trust-cloud-architecture-implementation-guide.html" class="p-3 bg-darkBg border border-zinc-800 hover:border-amberWarning rounded space-y-1 transition-colors">
-                    <span class="font-mono text-amberWarning font-bold block">ZERO-TRUST SECURITY</span>
-                    <p class="text-zinc-300 leading-snug">How modern security verifies devices without relying on tracking cookies.</p>
-                </a>
-                <a href="/guides/commercial-cyber-liability-insurance-quote-checklist.html" class="p-3 bg-darkBg border border-zinc-800 hover:border-amberWarning rounded space-y-1 transition-colors">
-                    <span class="font-mono text-amberWarning font-bold block">CYBER LIABILITY</span>
-                    <p class="text-zinc-300 leading-snug">How companies price and insure against exposed device and customer data.</p>
-                </a>
-                <a href="/guides/enterprise-soc-2-type-ii-compliance-cost-breakdown.html" class="p-3 bg-darkBg border border-zinc-800 hover:border-amberWarning rounded space-y-1 transition-colors">
-                    <span class="font-mono text-amberWarning font-bold block">SOC 2 COMPLIANCE</span>
-                    <p class="text-zinc-300 leading-snug">What businesses actually pay to prove they protect your personal data.</p>
-                </a>
             </div>
         </section>
 
