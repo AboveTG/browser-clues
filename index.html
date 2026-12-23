@@ -40,7 +40,7 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
         .scanlines {
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%), 
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%), 
                         linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
             background-size: 100% 4px, 6px 100%;
         }
@@ -326,8 +326,8 @@
 
                         <!-- Unified Opt-In Switch Button -->
                         <div class="flex flex-col items-start lg:items-end space-y-1 font-mono">
-                            <button type="button" id="btnAuctionToggle" onclick="toggleAuctionMode()" class="px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning pulse-glow-amber cursor-pointer hover:bg-amberWarning/25">
-                                <span id="toggleStatusDot" class="h-2.5 w-2.5 rounded-full bg-amberWarning animate-ping"></span>
+                            <button type="button" id="btnAuctionToggle" onclick="toggleAuctionMode()" class="px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning cursor-pointer hover:bg-amberWarning/25">
+                                <span id="toggleStatusDot" class="h-2.5 w-2.5 rounded-full bg-amberWarning"></span>
                                 <div class="flex flex-col text-left">
                                     <span id="toggleMainLabel" class="text-xs uppercase tracking-wide font-extrabold text-amberWarning">[ UNLOCK FULL BIDDER BREAKDOWN &amp; MATCHED GUIDES ]</span>
                                     <span id="toggleSubLabel" class="text-[10px] text-zinc-300 font-normal">100% Local Simulation • Zero Tracking Cookies</span>
@@ -819,7 +819,7 @@
     <!-- FOOTER -->
     <footer class="border-t border-cardBorder bg-cardSurface py-4 px-4 mt-8 text-center text-xs font-mono text-zinc-500">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>&copy; 2026 BROWSERCLUES.LIVE // 100% LOCAL BROWSER CHECK &bull; ZERO COOKIES</span>
+            <span>&copy; 2026 BROWSERCLUES.LIVE &bull; Last reviewed: December 2026 &bull; Sources verified via FTC &amp; DHS public dockets</span>
             <div class="flex flex-wrap items-center justify-center gap-4">
                 <a href="how-ad-auctions-work.html" class="text-zinc-400 hover:text-amberWarning transition-colors">AD AUCTIONS</a>
                 <a href="data-broker-opt-out-guide.html" class="text-zinc-400 hover:text-amberWarning transition-colors">OPT-OUT GUIDE</a>
@@ -1051,14 +1051,14 @@
             if (currentAuctionMode === 'local') {
                 if (bridgeSection) bridgeSection.classList.add('hidden');
                 if (btnToggle) {
-                    btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning pulse-glow-amber cursor-pointer hover:bg-amberWarning/25";
+                    btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-amberWarning/15 text-amberWarning border-amberWarning cursor-pointer hover:bg-amberWarning/25";
                 }
                 if (mainLabel) {
                     mainLabel.innerText = "[ RUN SIMULATED AD AUCTION MODEL (180ms) ]";
                     mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-amberWarning";
                 }
                 if (subLabel) subLabel.innerText = "Educational model using public market CPM benchmarks (Default: Local View)";
-                if (statusDot) statusDot.className = "h-2.5 w-2.5 rounded-full bg-amberWarning animate-ping";
+                if (statusDot) statusDot.className = "h-2.5 w-2.5 rounded-full bg-amberWarning";
 
                 if (topTrustText) {
                     topTrustText.innerText = "100% LOCAL BROWSER SCAN • ZERO TRACKING COOKIES • ZERO SERVER LOGS";
@@ -1070,20 +1070,20 @@
             } else {
                 if (bridgeSection) bridgeSection.classList.remove('hidden');
                 if (btnToggle) {
-                    btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-crimsonAccent/20 text-white border-crimsonAccent pulse-glow-crimson cursor-pointer";
+                    btnToggle.className = "px-4 py-2.5 rounded-lg font-bold border transition-all duration-300 flex items-center gap-2.5 shadow-lg bg-crimsonAccent/20 text-white border-crimsonAccent cursor-pointer";
                 }
                 if (mainLabel) {
                     mainLabel.innerText = "[ SIMULATED AUCTION MODEL ACTIVE — EDUCATIONAL EXAMPLE ]";
                     mainLabel.className = "text-xs uppercase tracking-wide font-extrabold text-crimsonAccent";
                 }
                 if (subLabel) subLabel.innerText = "Simulated from industry CPM averages (Click to hide breakdown)";
-                if (statusDot) statusDot.className = "h-2.5 w-2.5 rounded-full bg-crimsonAccent animate-ping";
+                if (statusDot) statusDot.className = "h-2.5 w-2.5 rounded-full bg-crimsonAccent";
 
                 if (topTrustText) {
                     topTrustText.innerText = "EDUCATIONAL SIMULATION ACTIVE • NO REAL AD EXCHANGES ARE PINGED";
                     topTrustText.className = "font-bold text-crimsonAccent tracking-wide";
                 }
-                if (topTrustDot) topTrustDot.className = "h-2 w-2 rounded-full bg-crimsonAccent animate-ping";
+                if (topTrustDot) topTrustDot.className = "h-2 w-2 rounded-full bg-crimsonAccent";
                 if (payoutRow) payoutRow.classList.remove('hidden');
 
                 showToast("Simulated Ad Auction Model Unlocked!");
